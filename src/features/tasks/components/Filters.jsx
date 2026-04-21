@@ -20,8 +20,8 @@ function Filters() {
   ];
 
   return (
-    <div>
-      <div>
+    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end">
         <Select
           onChange={handleStatusChange}
           value={status}
@@ -32,26 +32,32 @@ function Filters() {
             { value: 'in-progress', label: 'in-progress' },
             { value: 'done', label: 'done' },
           ]}
+          className="w-full sm:max-w-[220px]"
         />
-      </div>
-      <div>
         <Select
           onChange={handleAssigneeChange}
           value={assignee}
           label="Assignee"
           options={assigneeOptions}
+          className="w-full sm:max-w-[220px]"
         />
+
+        <div className="flex items-center gap-2">
+          <p className="text-sm text-slate-500 dark:text-slate-400">Clear</p>
+          <Button
+            onClick={() => {
+              setStatus('all');
+              setAssignee('all');
+            }}
+            className="rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-slate-600 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600"
+            aria-label="Clear filters"
+          >
+            <IconCross size="sm" />
+          </Button>
+        </div>
       </div>
-      <div>
-        <p>Clear filters</p>
-        <Button
-          onClick={() => {
-            setStatus('all');
-            setAssignee('all');
-          }}
-        >
-          <IconCross />
-        </Button>
+      <div className="mt-2 border-t border-slate-200 pt-2 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+        Filter tasks by status and assignee.
       </div>
     </div>
   );

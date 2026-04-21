@@ -1,8 +1,8 @@
-function Card({ children, className = '', onCLick, ...rest }) {
+function Card({ children, className = '', onClick, ...rest }) {
   return (
     <div
-      onCLick={onCLick}
-      className={`border rounded-lg p-4 shadow-sm bg-white ${className}`}
+      onClick={onClick}
+      className={`rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition duration-200 ease-in-out dark:border-slate-700 dark:bg-slate-900 ${className}`}
       {...rest}
     >
       {children}

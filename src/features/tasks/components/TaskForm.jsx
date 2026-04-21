@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import Button from '../../../shared/Button';
 import Select from '../../../shared/Select';
 
-// Stable default so hooks that depend on `initialData` do not see a new object every render.
 const EMPTY_INITIAL = Object.freeze({});
 
 function buildFormState(initialData, assignees) {
@@ -10,13 +9,12 @@ function buildFormState(initialData, assignees) {
     title: initialData.title ?? '',
     assignee: initialData.assignee ?? assignees[0] ?? '',
     status: initialData.status ?? 'todo',
+    priority: initialData.priority ?? 'medium',
     dueDate: initialData.dueDate ?? '',
     note: initialData.note ?? '',
   };
 }
 
-// initialData: task to edit (must include `id`) or stable empty object for create.
-// mode: optional override; otherwise inferred from `initialData.id`.
 function TaskForm({ initialData = EMPTY_INITIAL, onSubmit, assignees, mode }) {
   const resolvedMode = mode ?? (initialData.id != null ? 'edit' : 'create');
 
@@ -30,6 +28,7 @@ function TaskForm({ initialData = EMPTY_INITIAL, onSubmit, assignees, mode }) {
       title: initialData.title,
       assignee: initialData.assignee,
       status: initialData.status,
+      priority: initialData.priority,
       dueDate: initialData.dueDate,
       note: initialData.note,
     }),
@@ -38,6 +37,7 @@ function TaskForm({ initialData = EMPTY_INITIAL, onSubmit, assignees, mode }) {
       initialData.title,
       initialData.assignee,
       initialData.status,
+      initialData.priority,
       initialData.dueDate,
       initialData.note,
     ],
@@ -54,29 +54,34 @@ function TaskForm({ initialData = EMPTY_INITIAL, onSubmit, assignees, mode }) {
 
   function handleSubmit(e) {
     e.preventDefault();
-    // Передаем payload — пэйлОуд — полезную нагрузку (данные) наверх
     onSubmit(formData);
   }
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 border p-4 rounded"
+      className="flex flex-col gap-3"
     >
       <div className="flex flex-col gap-1">
-        <label htmlFor="title">Title</label>
+        <label
+          htmlFor="title"
+          className="text-xs font-medium text-slate-700 dark:text-slate-200 sm:text-sm"
+        >
+          Title
+        </label>
         <input
+          id="title"
           name="title"
           value={formData.title}
           onChange={handleChange}
           required
-          className="border rounded px-3 py-2"
+          className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900 outline-none transition duration-200 ease-in-out focus:ring-2 focus:ring-blue-400 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100"
         />
       </div>
 
-      <div className="flex flex-col gap-1">
-        <label htmlFor="assignee">Assignee</label>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <Select
+          label="Assignee"
           name="assignee"
           value={formData.assignee}
           onChange={handleChange}
@@ -85,11 +90,9 @@ function TaskForm({ initialData = EMPTY_INITIAL, onSubmit, assignees, mode }) {
             label: assignee,
           }))}
         />
-      </div>
 
-      <div className="flex flex-col gap-1">
-        <label htmlFor="status">Status</label>
         <Select
+          label="Status"
           name="status"
           value={formData.status}
           onChange={handleChange}
@@ -99,31 +102,59 @@ function TaskForm({ initialData = EMPTY_INITIAL, onSubmit, assignees, mode }) {
             { value: 'done', label: 'Done' },
           ]}
         />
-      </div>
 
-      <div className="flex flex-col gap-1">
-        <label htmlFor="dueDate">Due Date</label>
-        <input
-          type="date"
-          name="dueDate"
-          value={formData.dueDate}
+        <Select
+          label="Priority"
+          name="priority"
+          value={formData.priority}
           onChange={handleChange}
-          className="border rounded px-3 py-2"
+          options={[
+            { value: 'critical', label: 'Critical' },
+            { value: 'high', label: 'High' },
+            { value: 'medium', label: 'Medium' },
+            { value: 'low', label: 'Low' },
+          ]}
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="note">Note</label>
+        <label
+          htmlFor="dueDate"
+          className="text-xs font-medium text-slate-700 dark:text-slate-200 sm:text-sm"
+        >
+          Due Date
+        </label>
+        <input
+          type="date"
+          id="dueDate"
+          name="dueDate"
+          value={formData.dueDate}
+          onChange={handleChange}
+          className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900 outline-none transition duration-200 ease-in-out focus:ring-2 focus:ring-blue-400 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100"
+        />
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="note"
+          className="text-xs font-medium text-slate-700 dark:text-slate-200 sm:text-sm"
+        >
+          Note
+        </label>
         <textarea
+          id="note"
           name="note"
           value={formData.note}
           onChange={handleChange}
           rows={3}
-          className="border rounded px-3 py-2"
+          className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900 outline-none transition duration-200 ease-in-out focus:ring-2 focus:ring-blue-400 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100"
         />
       </div>
 
-      <Button type="submit">
+      <Button
+        type="submit"
+        className="w-full bg-blue-600 text-white hover:bg-blue-500 hover:shadow-md"
+      >
         {resolvedMode === 'edit' ? 'Save Changes' : 'Create Task'}
       </Button>
     </form>

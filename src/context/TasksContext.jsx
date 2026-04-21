@@ -8,6 +8,7 @@ const defaultTasks = [
     title: 'Fix login bug',
     assignee: 'Liuba',
     status: 'todo',
+    priority: 'critical',
     createdAt: '2026-04-10',
     dueDate: '2026-04-20',
     note: 'Fix authentication issue in login form',
@@ -17,6 +18,7 @@ const defaultTasks = [
     title: 'Create REST API',
     assignee: 'Karina',
     status: 'in-progress',
+    priority: 'high',
     createdAt: '2026-04-11',
     dueDate: '2026-04-25',
     note: 'Develop REST API for user management',
@@ -26,6 +28,7 @@ const defaultTasks = [
     title: 'Update UI design',
     assignee: 'Mykola',
     status: 'done',
+    priority: 'medium',
     createdAt: '2026-04-08',
     dueDate: '2026-04-15',
     note: 'Improve dashboard UI with Tailwind',
@@ -35,6 +38,7 @@ const defaultTasks = [
     title: 'Write unit tests',
     assignee: 'Alex',
     status: 'todo',
+    priority: 'high',
     createdAt: '2026-04-12',
     dueDate: '2026-04-22',
     note: 'Add tests for reducers and services',
@@ -44,6 +48,7 @@ const defaultTasks = [
     title: 'Optimize database queries',
     assignee: 'Mila',
     status: 'in-progress',
+    priority: 'low',
     createdAt: '2026-04-09',
     dueDate: '2026-04-18',
     note: 'Improve performance of SQL queries',
@@ -85,22 +90,38 @@ export function TasksProvider({ children }) {
   }
 
   function addTask(newTask) {
-    setTasks((prevTasks) => [...prevTasks, newTask]);
+    const taskWithDefaults = {
+      priority: 'medium',
+      ...newTask,
+    };
 
-    if (!assignees.includes(newTask.assignee)) {
-      setAssignees((prevAssignees) => [...prevAssignees, newTask.assignee]);
+    setTasks((prevTasks) => [...prevTasks, taskWithDefaults]);
+
+    if (!assignees.includes(taskWithDefaults.assignee)) {
+      setAssignees((prevAssignees) => [
+        ...prevAssignees,
+        taskWithDefaults.assignee,
+      ]);
     }
   }
 
   function updateTask(updatedTask) {
+    const taskWithDefaults = {
+      priority: 'medium',
+      ...updatedTask,
+    };
+
     setTasks((prevTasks) =>
       prevTasks.map((task) =>
-        task.id === updatedTask.id ? updatedTask : task,
+        task.id === taskWithDefaults.id ? taskWithDefaults : task,
       ),
     );
 
-    if (!assignees.includes(updatedTask.assignee)) {
-      setAssignees((prevAssignees) => [...prevAssignees, updatedTask.assignee]);
+    if (!assignees.includes(taskWithDefaults.assignee)) {
+      setAssignees((prevAssignees) => [
+        ...prevAssignees,
+        taskWithDefaults.assignee,
+      ]);
     }
   }
 
