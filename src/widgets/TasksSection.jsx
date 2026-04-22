@@ -45,7 +45,7 @@ function TasksSection() {
   }
 
   return (
-    <section className="space-y-3 lg:space-y-4">
+    <div>
       <SearchInput onSearch={setSearchQuery} />
       <Filters />
       <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between">
@@ -70,37 +70,35 @@ function TasksSection() {
 
       {isFormOpen && (
         <div
-          className="fixed inset-0 z-50 m-0 flex h-[100dvh] w-screen items-end justify-center bg-black/45 backdrop-blur-[1px] sm:items-center sm:p-4"
-          onClick={closeForm}
-        >
+         onClick={closeForm}
+className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 backdrop-blur-[1px] sm:items-center sm:p-4"        >
           <div
-            className="mb-2 w-[calc(100%-1rem)] max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xl transition duration-200 ease-in-out dark:border-slate-700 dark:bg-slate-800 sm:mb-0 sm:max-h-[88vh] sm:w-full sm:max-w-2xl sm:p-5"
-            onClick={(e) => e.stopPropagation()}
+className="flex w-full max-h-[90dvh] flex-col overflow-hidden rounded-t-2xl border-t border-slate-200 bg-white shadow-xl transition-transform duration-300 ease-in-out dark:border-slate-700 dark:bg-slate-800 sm:max-h-[88vh] sm:w-full sm:max-w-2xl sm:rounded-2xl sm:border"            onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-3 flex items-center justify-between">
+           <div className="flex items-center justify-between border-b border-slate-100 p-4 dark:border-slate-700 sm:p-5">
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100 sm:text-lg">
                 {activeTask ? 'Edit Task' : 'Create Task'}
               </h2>
               <Button
                 onClick={closeForm}
-                className="rounded-lg border border-slate-200 bg-slate-100 px-1.5 py-1.5 text-slate-600 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600"
                 aria-label="Close form"
               >
                 <IconCross size="sm" />
               </Button>
             </div>
-
-            <TaskForm
-              key={activeTask ? activeTask.id : 'create-task'}
-              mode={activeTask ? 'edit' : 'create'}
-              initialData={activeTask || undefined}
-              onSubmit={handleSubmitTask}
-              assignees={assignees}
-            />
+            <div className="overflow-y-auto p-4 sm:p-5">
+              <TaskForm
+                key={activeTask ? activeTask.id : 'create-task'}
+                mode={activeTask ? 'edit' : 'create'}
+                initialData={activeTask || undefined}
+                onSubmit={handleSubmitTask}
+                assignees={assignees}
+              />
+            </div>
           </div>
         </div>
       )}
-    </section>
+    </div>
   );
 }
 

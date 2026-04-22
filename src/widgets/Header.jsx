@@ -17,23 +17,30 @@ function Header({ mode, toggleMode }) {
           </p>
         </div>
 
+        {/* 1. !p-1 и !rounded-full переопределяют дефолтные стили Button.
+          2. justify-start выравнивает элементы по левому краю для правильного отсчета сдвига.
+        */}
         <Button
           onClick={toggleMode}
-          className={`relative h-9 w-16 rounded-full p-1 ${
-            isDark ? 'bg-slate-700' : 'bg-slate-200'
+          className={`relative flex h-9 w-16 justify-start !rounded-full !p-1 transition-colors duration-300 ${
+            isDark ? 'bg-slate-800' : 'bg-slate-200'
           }`}
           aria-label="Toggle dark mode"
         >
+          {/* Сам ползунок (thumb). 
+            translate-x-7 сдвигает кружок вправо ровно на оставшееся свободное место. 
+          */}
           <span
-            className={`absolute top-1 h-7 w-7 rounded-full bg-white shadow transition-all duration-200 ease-in-out dark:bg-slate-100 ${
-              isDark ? 'left-8' : 'left-1'
+            className={`flex h-7 w-7 transform items-center justify-center rounded-full transition-transform duration-300 ease-in-out ${
+              isDark 
+                ? 'translate-x-7 bg-black' 
+                : 'translate-x-0 bg-white shadow-sm'
             }`}
-          />
-          <span className="relative z-10 ml-auto mr-0.5">
+          >
             {isDark ? (
-              <IconSun className="text-white" size="sm" />
+              <IconMoon className="text-slate-200" size="sm" />
             ) : (
-              <IconMoon className="text-slate-700" size="sm" />
+              <IconSun className="text-amber-500" size="sm" />
             )}
           </span>
         </Button>

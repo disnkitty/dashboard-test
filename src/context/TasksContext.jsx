@@ -68,6 +68,11 @@ export function TasksProvider({ children }) {
     return savedAssignees ? JSON.parse(savedAssignees) : defaultAssignees;
   });
 
+
+function removeTask(taskId) {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+  }
+
   const [status, setStatus] = useState('all');
   const [assignee, setAssignee] = useState('all');
 
@@ -137,6 +142,7 @@ export function TasksProvider({ children }) {
         addTask,
         updateTask,
         assignees,
+        removeTask
       }}
     >
       {children}
