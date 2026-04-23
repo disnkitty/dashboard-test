@@ -20,7 +20,7 @@ function Filters() {
   ];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <div className="rounded-xl mb-3 mt-3 border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900">
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end">
         <Select
           onChange={handleStatusChange}

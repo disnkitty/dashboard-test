@@ -48,7 +48,7 @@ function TasksSection() {
     <div>
       <SearchInput onSearch={setSearchQuery} />
       <Filters />
-      <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between">
+      <div className=" mb-3 flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between">
         <ViewMode
           tasksAmount={filteredTasks.length}
           mode={viewMode}

@@ -6,7 +6,7 @@ function Header({ mode, toggleMode }) {
   const isDark = mode === 'night';
 
   return (
-    <header className="mb-4 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:px-5">
+    <header className="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:px-5">
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-lg font-semibold tracking-tight sm:text-xl">

@@ -3,7 +3,7 @@ import IconSearch from '../../../assets/icons/IconSearch';
 
 function SearchInput({ onSearch }) {
   return (
-    <div className="flex h-10 w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <div className="flex h-10 w-full items-center gap-2 rounded-xl mt-4 mb-4 border border-slate-200 bg-white px-3 shadow-sm dark:border-slate-700 dark:bg-slate-900">
       <IconSearch className="shrink-0 text-slate-400 dark:text-slate-300" size="sm" />
       <input
         type="search"
